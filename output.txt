@@ -1,0 +1,28 @@
+rational witness signs [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1]
+37 altered records rejected
+order 2 degree (1, 1) cut 10 sign blocks [(2, 1)]
+order 3 degree (3, 4) cut 30 sign blocks [(6, 1)]
+order 4 degree (6, 9) cut 60 sign blocks [(13, 1)]
+order 5 degree (10, 16) cut 160 sign blocks [(23, 1)]
+order 6 degree (15, 25) cut 280 sign blocks [(36, 1)]
+order 7 degree (21, 36) cut 480 sign blocks [(52, 1)]
+order 8 degree (28, 49) cut 780 sign blocks [(71, 1)]
+order 9 degree (36, 64) cut 1150 sign blocks [(93, 1)]
+order 10 degree (45, 81) cut 1600 sign blocks [(118, 1), (469, -1), (541, 1)]
+order 10 at 5,6,7 [1, -1, 1]
+integer inverse temperatures 1 through 10 degree 495 blocks [118]
+integer inverse temperatures 6 through 15 degree 945 blocks [118, 405, 452]
+centered confluent determinants [1, -1, 1, -1]
+reduced numerator degree 66 simple real roots above one 11
+  z in 54895/34847 8628/5477
+  z in 89343/54541 4834/2951
+  z in 22991/13675 16878/10039
+  z in 21934/12713 16551/9593
+  z in 41449/23403 30284/17099
+  z in 6002/3303 112617/61975
+  z in 26586/14251 37645/20179
+  z in 21154/11051 20373/10643
+  z in 28295/14401 41131/20934
+  z in 27839/13806 19009/9427
+  z in 41319/15170 26777/9831
+110 independent Wronskian signs agree

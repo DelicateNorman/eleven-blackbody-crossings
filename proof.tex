@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Eleven coincidences of two thermal spectra},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}THERMAL RADIATION \quad / \quad SPECTRAL INVERSION}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\W}{\mathcal W}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+{\Huge\bfseries\color{ink}Eleven coincidences of\\[2pt] two thermal spectra\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Are twelve channels always sufficient?}
+An unresolved source is a positive mixture of at most five ideal blackbodies with unknown temperatures and emitting areas. Given exact intensities in \emph{any} twelve distinct positive frequency channels, can we determine its components uniquely? We take the channels to be monochromatic.
+
+\subt{Partial results proposed for review}
+\begin{itemize}
+\item Eleven channels can fail. We give explicit integer weights and integer inverse temperatures. The difference has exactly eleven simple zeros at positive frequencies.
+\item Any twelve channels suffice if the combined temperature range of the two candidate spectra is sufficiently narrow. Eleven can fail in arbitrarily narrow ranges. The upper bound also holds on a specific ten-temperature grid with temperature ratio $5/2$.
+\item Up to nine distinct temperatures in the combined support, each additional term permits at most one more coincidence. In particular any eight channels identify mixtures of at most four blackbodies.
+\end{itemize}
+\begin{center}
+\includegraphics[width=.99\linewidth]{spectra.png}
+\end{center}
+The example is an exact identifiability obstruction. Small relative differences also make inversion sensitive to noise, but noise is outside the question.
+
+\page{1 \quad Model and statement}
+Choose a frequency unit $\nu_0$ and write $x=\nu/\nu_0>0$ and $\beta=h_{\rm P}\nu_0/(k_{\rm B}T)>0$. Here $h_{\rm P}$ is Planck's constant. Remove the known common factor $2h_{\rm P}\nu^3/c^2$ from the specific intensity. A mixture gives
+\[
+              B(x)=\sum_{j=1}^k \frac{a_j}{\ee^{\beta_j x}-1},
+          \qquad 1\le k\le5,\quad a_j>0 .
+\]
+Merge repeated temperatures. The positive coefficients are unknown projected areas in common units, including geometric dilution. Their sum is not prescribed. Assume additive emission, without foreground absorption, temperature-dependent filtering or unknown frequency-dependent emissivity.
+
+\subt{Open question}
+Prove or disprove that if two such spectra agree at twelve distinct positive $x$, their lists of pairs $(\beta_j,a_j)$ are the same up to ordering. The frequencies are known and arbitrary. Identifiability for generic channels would not suffice.
+
+Equivalently, after cancellation of common terms, can
+\[
+            F(x)=\sum_{j=1}^n\frac{w_j}{\ee^{\beta_j x}-1},
+            \quad 0<\beta_1<\cdots<\beta_n,\qquad w_j\ne0
+\]
+have twelve distinct positive zeros if at most five coefficients of each sign occur? The functions are linearly independent, since multiplying by $\ee^{\beta_1 x}$ and sending $x\to\infty$ recovers $w_1$. The proof below reduces a possible failure to $n=10$ with signs alternating.
+
+\subt{Background}
+Mixing different blackbodies occurs in unresolved thermal emission and in averaging microwave backgrounds [1--3]. The continuum inversion of an area distribution from a spectrum [4] uses the same Planck kernel. The question here asks for exact finite-data uniqueness over a class of discrete spectra. Temperature contrasts are unrestricted and a low-temperature-contrast expansion cannot be assumed exact.
+
+\page{2 \quad An explicit eleven-crossing pair}
+Take inverse temperatures $6,7,\ldots,15$ in that order. Use the following signed weights. Positive and negative entries specify two separate positive sources by taking their absolute values.
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+$\beta$ & $w$ & $\beta$ & $w$\\ \midrule
+6 & $-25340584109954$ & 11 & $95301841661847267$\\
+7 & $455390774432537$ & 12 & $-122616793504265045$\\
+8 & $-3617756614745509$ & 13 & $100602552278689838$\\
+9 & $16662323790430722$ & 14 & $-47763991064002803$\\
+10 & $-48990571914111669$ & 15 & $10000000000000000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A common rescaling of both sources is immaterial. Write $z=\ee^x$. At $z=m/1000$ with
+\[
+\begin{split}
+ m\in(&1154,1617,1660,1703,1748,1794,\\
+      &1841,1890,1939,1990,2043,3665)
+\end{split}
+\]
+in the displayed order, the signs are strictly alternating starting positive. This follows by exact rational evaluation of
+\[
+               \sum_{j=6}^{15}w_j\frac{1000^j}{m^j-1000^j},
+\]
+where on this page $w_j$ is indexed by inverse temperature. The small verifier \texttt{witness.py} performs just this test. The eleven disjoint open intervals between these points each contain a zero by continuity. Thus there are eleven distinct positive frequencies where the two intensities agree.
+
+The construction began with interpolation at nine frequencies and rounded weights. Only the final integer weights and exact sign tests are needed. Sections 3--9 prove that this inverse-temperature grid allows no twelfth zero even with arbitrary new weights. Independently, rational root isolation for the reduced numerator of degree 66 gives eleven simple real roots above one for this pair.
+\page{3 \quad A zero-counting tool}
+For analytic functions $g_1,\ldots,g_n$ on a real open interval, set
+\[
+ W_j=\det[g_k^{(i-1)}]_{i,k=1}^j .
+\]
+Suppose $W_1,\ldots,W_{n-1}$ never vanish and $W_n$ has at most $s$ zeros counting multiplicity. Then a nontrivial linear combination has at most $n-1+s$ zeros counting multiplicity. We use the same statement with $s=0$ for every initial sublist.
+
+To verify it, divide by $g_1$ and differentiate. The initial Wronskians of the shorter list $(g_k/g_1)'$, $k=2,\ldots,n$, equal $W_{j+1}/g_1^{j+1}$ for lengths $j$. Indeed multiplying all functions by a common factor multiplies a Wronskian of length $l$ by its $l$th power, by triangular row operations. After division the first column starts with one followed by zeros. Rolle's theorem, including repeated roots, now gives the result by induction, starting with one function. If only the first coefficient is nonzero there are no zeros to count in this reduction.
+
+\subt{From derivatives to distinct arguments}
+When all initial Wronskians through $n$ never vanish, the value determinant $\det[g_i(t_j)]_{i,j=1}^n$ at strictly increasing points cannot vanish either, by the same zero count. Its sign equals that of $W_n$. Indeed the domain of increasing points is connected. Dividing by the positive Vandermonde $\prod_{i<j}(t_j-t_i)$ and bringing the points together at $t$ gives $W_n(t)/\prod_{k=0}^{n-1}k!$.
+
+This limit is valid even if some gaps shrink much faster than others. Replace successive columns by divided differences on the first $j$ points for column $j$. The resulting determinant equals the original one divided by the Vandermonde. Each divided difference of order $k$ tends to the $k$th derivative divided by $k!$ by the repeated mean value theorem. If the functions depend smoothly on an extra parameter, convergence is uniform on compact parameter sets, also for any fixed number of parameter derivatives by the same argument on the differentiated entries.
+
+\page{4 \quad The local determinant}
+Put $u=\log x$, $v=\log\beta$ and
+\[
+ f(t)=\frac1{\exp(\ee^t)-1},\qquad
+ H_n(t)=(-1)^{m_n}\det[f^{(i+j)}(t)]_{i,j=0}^{n-1},
+ \qquad m_n=n(n-1)/2.
+\]
+The sign accounts for increasing inverse temperatures instead of increasing temperatures. Each term of a spectrum is a translate $f(u+v)$.
+
+\subt{A computer-assisted lemma}
+We establish the following exact sign information in Sections 5--7:
+\begin{enumerate}
+\item $H_n(t)>0$ for every real $t$ and $1\le n\le9$.
+\item $H_{10}$ has exactly two real zeros, both simple, one with $\ee^t\in(5,6)$ and the other with $\ee^t\in(6,7)$. It is negative between them and positive outside.
+\end{enumerate}
+
+\subt{Using the lemma twice}
+At each fixed $u$, consider the functions $v\mapsto f^{(i)}(u+v)$ for $0\le i<n$. Their initial Wronskians have the signs just described, with the factors $(-1)^{m_j}$ restored. For $n\le9$, Section 3 gives
+\[
+  (-1)^{m_n}\det[f^{(i)}(u+v_j)]_{\substack{0\le i<n\\1\le j\le n}}>0
+        \qquad (v_1<\cdots<v_n). \tag{1}
+\]
+But this determinant without the sign is precisely the Wronskian in $u$ of $n$ translates. Applying Section 3 in $u$ now bounds all such combinations by $n-1$ zeros. The increasing change of variable preserves multiplicity.
+
+If ten translates vanish in combination at nine distinct $u$ values, the nine-by-ten evaluation matrix has all maximal minors of the same nonzero sign. This follows by the value-determinant observation in Section 3 applied to any nine columns. The kernel is generated by the vector of alternating signed maximal minors. Its coefficients therefore alternate, with five of each sign.
+
+\page{5 \quad Generating integer polynomials}
+For this section let $X=\ee^t$, $Y=\ee^X$. For bivariate polynomials the derivative along this curve is
+\[
+                    D=X(\partial_X+Y\partial_Y).
+\]
+Write $H_n=N_n(X,Y)/(Y-1)^{n^2}$. Each $N_n$ is an integer polynomial. Indeed $f^{(j)}$ has an integer numerator and denominator $(Y-1)^{j+1}$ by differentiation. Every determinant term has denominator exponent $n^2$.
+
+Take $N_0=N_1=1$. The following recurrence is used by \texttt{orders.py}:
+\[
+ \begin{split}
+ N_{n+1}N_{n-1}={}&(Y-1)^2\left[(DN_n)^2-N_nD^2N_n\right]\\
+                  &+n^2XY(Y-1-X)N_n^2.
+ \end{split} \tag{2}
+\]
+To see this, use the complementary two-row, two-column minor identity on the unadjusted Hankel determinant of order $n+1$, with the last two rows and columns. Differentiating its leading $n$-minor advances only the last row since the other terms have repeated rows. Differentiating again using columns advances just the last column. Thus the unadjusted determinants satisfy $d_{n+1}d_{n-1}=d_nd_n''-(d_n')^2$. The signs in $H_n$ reverse this difference. Substitute $H_n=N_n/(Y-1)^{n^2}$ and use $D^2\log(Y-1)=XY(Y-1-X)/(Y-1)^2$ to get (2).
+
+Although this derivation used the curve, a polynomial identity there holds in both variables. Indeed a nonzero sum of distinct integer exponentials times polynomials cannot vanish identically on the positive $X$-axis, by its largest exponential. The program also checks each polynomial division by multiplying back.
+
+Remove a positive factor and put
+\[
+              G_n(X,Y)=N_n(X,Y)/(X^{m_n}Y^{n-1}).
+\]
+For the required orders these divisions are verified exactly. All signs reduce to $G_n(X,\ee^X)$ at $X>0$.
+\page{6 \quad Certifying the infinite Taylor tail}
+Write $G_n=\sum g_{ij}X^iY^j$ and
+\[
+                G_n(X,\ee^X)=\sum_{\ell\ge0} A_\ell X^\ell/\ell! .
+\]
+For $n\ge2$ the highest power of $Y$ is $p=(n-1)^2$. Its only term is $g_{0p}Y^p$ with $g_{0p}>0$. These facts are verified on the generated polynomial. The exact coefficients are
+\[
+              A_\ell=\sum_{i\le\ell,j}g_{ij}(\ell)_i j^{\ell-i},
+ \qquad (\ell)_i=\ell(\ell-1)\cdots(\ell-i+1)
+\]
+using $0^0=1$. For a single monomial the contribution starts with $i!\,g_{ij}$ at $\ell=i$. Multiply each time by $j(\ell+1)/(\ell+1-i)$ for the next coefficient. This is an exact integer update.
+
+\subt{A finite endpoint suffices}
+The table on the next page gives $M$ beyond all $X$ degrees. The checker verifies for every remaining term ($j<p$)
+\[
+                 p\cdot i\le(M+1)(p-j)
+\]
+and also checks
+\[
+        \sum_{j<p,i}|g_{ij}|(M)_i j^{M-i}<g_{0p}p^M . \tag{3}
+\]
+Indeed the ratio of a term's absolute magnitude to $p^\ell$ is nonincreasing for $\ell\ge M$, since its multiplier is
+\[
+            \frac{j(\ell+1)}{p(\ell+1-i)}\le1.
+\]
+Terms with $j=0$ are already zero there. Hence (3) proves $A_\ell>0$ for every $\ell\ge M$. Neither eventual positivity nor a sign decision at any real argument depends on floating-point evaluation.
+
+\page{7 \quad Sign blocks and real zeros}
+The following are exact integer results. In the final column each listed index starts a new sign block, ignoring zero coefficients. The first block is positive.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$n$ & $\deg_X G_n$ & $\deg_Y G_n$ & $M$ & Starts\\ \midrule
+2 & 1&1&10& 2\\
+3 & 3&4&30& 6\\
+4 & 6&9&60& 13\\
+5 & 10&16&160& 23\\
+6 & 15&25&280& 36\\
+7 & 21&36&480& 52\\
+8 & 28&49&780& 71\\
+9 & 36&64&1150& 93\\
+10& 45&81&1600& 118,\ 469,\ 541\\ \bottomrule
+\end{tabular}
+\end{center}
+The case $n=1$ is direct. This proves positivity through order nine.
+
+\subt{Order ten}
+For an entire real series with finitely many sign changes in its nonzero coefficients, the number of positive real zeros with multiplicity is at most that number of sign changes. Indeed if the initial constant-sign block ends at exponent $k$, divide by $X^k$ and differentiate. The first block reverses sign, its last term disappears, and the later blocks keep their signs. After multiplying by $X^{k+1}$ this yields an entire series with one fewer sign change. Rolle's theorem gives the assertion by induction, the case without sign changes being immediate. This also applies to finite polynomials.
+
+Therefore $G_{10}$ on the curve has at most two positive zeros. At $X=5,6,7$ its signs are respectively $+,-,+$. The checker bounds $Y$ by
+\[
+ \sum_{j=0}^{90}X^j/j!\ \le Y\ \le\ \sum_{j=0}^{90}X^j/j!+
+              \frac{X^{91}}{91!}\frac1{1-X/92}
+\]
+and substitutes the lower and upper rational endpoints according to the coefficient signs after collecting powers of $Y$. Thus both sign changes occur and each root is simple. This completes the lemma of Section 4.
+
+\page{8 \quad A sharp bound for nearby temperatures}
+There exists $\eta>0$ such that for \emph{every} set of ten distinct inverse temperatures satisfying $\beta_{10}/\beta_1<1+\eta$, each nonzero combination has at most eleven positive roots with multiplicity. We can normalize $\beta_1=1$ by changing the frequency unit, so $0=v_1<\cdots<v_{10}$ with $v_{10}$ small.
+
+The Wronskian in $u$ of these ten translates, divided by the positive Vandermonde in $v$ and multiplied by $(-1)^{45}$, is
+\[
+ D_v(u)=\frac{(-1)^{45}\det[f^{(i)}(u+v_j)]_{0\le i<10,\ 1\le j\le10}}
+                  {\prod_{i<j}(v_j-v_i)}.
+\]
+On $\log2\le u\le\log8$ it converges in $C^1$ as $v_{10}\to0$ to $H_{10}(u)/\prod_{i=0}^9 i!$ by Section 3. The two simple zeros of the limit persist, with no additional zeros on that compact interval. Indeed use disjoint small neighborhoods where the limiting derivative is bounded away from zero and use uniform separation from zero on the remainder.
+
+\subt{Why the tails do not create more roots}
+On $u<\log2$, if $\beta_{10}<2$, then $\exp(u+v_j)<4$ for all ten columns. On $u>\log8$ every argument has $\exp(u+v_j)>8$. In either case on a neighborhood of the interval of column shifts all ten local determinants have the nonzero signs needed in Section 4. Applying Section 3 in the shift variable shows $D_v(u)>0$ there. This avoids an appeal to uniform convergence out to either frequency endpoint.
+
+The ten-column Wronskian thus has exactly two simple zeros on the whole line. The first nine are nonvanishing by (1). Applied to the frequency variable, Section 3 gives $9+2=11$ as claimed. This argument requires only the relative range to be small. No lower bound on any individual spacing is used.
+\page{9 \quad A wider grid and a contrast}
+For all weights, the support $\beta=6,\ldots,15$ also gives at most eleven positive roots. The grid $\beta=1,\ldots,10$ gives at most nine. The same is true after common scaling of each grid. To see this we check the frequency Wronskian directly.
+
+Use $z=\ee^x$ and let $d_m=z^m-1$. The $j$th $x$ derivative of $1/d_m$ is $b_{m,j}/d_m^{j+1}$ where
+\[
+ b_{m,0}=1,\qquad
+ b_{m,j+1}=z[b_{m,j}'d_m-(j+1)b_{m,j}d_m'] ,
+\]
+and primes here mean differentiation in $z$. Multiply each column of the ten-function Wronskian by $d_m^{10}>0$ on $z>1$. The resulting determinant is a polynomial $P(z)$ with entries $b_{m,j}d_m^{9-j}$, $0\le j\le9$. These derivatives are taken in $x$ instead of $u=\log x$, which only changes the original Wronskian by a positive power of $x$.
+
+The program \texttt{finite.py} computes $P$ exactly and inspects $P(1+s)$ on $s>0$ using the sign rule of Section 7. The first nonzero coefficient of each sign block occurs at the following powers:
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+Grid & Degree & Block starts\\ \midrule
+$1,\ldots,10$ & 495 & 118\\
+$6,\ldots,15$ & 945 & 118,\ 405,\ 452\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the determinant calculation uses fraction-free elimination. Each trailing entry becomes the current pivot times that entry minus the product of the two cross entries, divided by the previous pivot, initially one. The complementary-minor identity shows by induction that the updated entries are bordered minors of the original matrix. Pivots are checked nonzero as polynomials, and every division is checked by multiplication.
+
+The resulting bounds of zero or two on the zeros of the last Wronskian, together with (1), prove both assertions. The eleven distinct roots of Section 2 must all be simple and exhaust the positive axis.
+
+\page{10 \quad Eleven coincidences in arbitrarily narrow ranges}
+For every sufficiently close tuple of ten distinct inverse temperatures, one can attain eleven simple coincidences by choosing the two sets of areas. Here is a construction with nine of the coincident frequencies specified in advance after normalizing $\beta_1=1$.
+
+Write $\ell=\log(10/9)$ and take rows of the spectral matrix at $x=m\ell$ for $m=56,\ldots,64$. These nine rows have rank nine by Section 4. Append a tenth row with variable frequency $x$ and denote the determinant by $D(x)$. Expansion along the last row is an allowed signed mixture with five coefficients of each sign. The nine fixed rows force nine distinct zeros.
+
+As $\beta_{10}\to1$, divide by the positive Vandermonde in the $\beta_j$ themselves. The limit at $x=m\ell$ is a determinant of columns of $\beta$ derivatives of orders $j=0,\ldots,9$ at one, divided by $\prod_{j=0}^9 j!$. We check the sign of each such limit at four more frequencies.
+
+\subt{Integer test of the limit}
+For any row index $m$ put $A=10^m$, $B=9^m$, $z=B/A$. Define polynomials
+\[
+ C_0(z)=z,\qquad
+ C_{j+1}(z)=z[(1-z)C_j'(z)+(j+1)C_j(z)] .
+\]
+By the geometric series $\sum_{k\ge1}k^jz^k=C_j(z)/(1-z)^{j+1}$. The $\beta$ derivative of order $j$ therefore gives $(-m\ell)^j C_j(z)/(1-z)^{j+1}$. Remove the positive column factor $\ell^j$ and multiply the row by $(A-B)^{10}$. The resulting integer entry is
+\[
+                  (-m)^j A^{j+1} C_j(B/A)(A-B)^{9-j}.
+\]
+With the appended row last, \texttt{finite.py} obtains signs $+,-,+,-$ at $m=1,20,90,150$. These strict signs persist simultaneously for all sufficiently close distinct temperatures by Section 3. The first two tests bracket a zero below the nine fixed frequencies, and the last two bracket one above. Section 8 proves sharpness.
+
+\page{11 \quad What remains unrestricted}
+A basic upper bound holds for arbitrary temperature ratios. Multiply $F$ by the positive product $\prod_j(\ee^{\beta_j x}-1)$ on $x>0$. The numerator is a sum of at most $2^n-1$ exponentials, since each subset of indices except the full set can occur in the expansion and equal exponents can be combined. Its zero at $x=0$ has order at least $n-1$. A nonzero sum of $k$ real exponentials with distinct exponents has at most $k-1$ real zeros counting multiplicity, by dividing by the first exponential and differentiating inductively. This gives at most $2^n-n-1$, hence 1013 at $n=10$. The bound leaves a large gap.
+
+\subt{The challenge for the twelfth channel}
+For ten arbitrary inverse temperatures it would be sufficient to prove that their frequency Wronskian has at most two zeros with multiplicity. Such a proof cannot simply use the two sign changes of $H_{10}$. The latter is a fully confluent determinant. In the actual Wronskian the ten column shifts are distinct and may have widely different spacings. Section 8 uses compact convergence that depends on closeness.
+
+Alternatively a counterexample could consist of two positive mixtures whose signed difference alternates strictly at thirteen increasing arguments. A tangency is also a valid distinct coincidence, so a general upper bound must not discard multiple roots. Each distinct channel counts only once in the original question.
+
+\subt{Finite bands}
+A zero-count upper bound for monochromatic channels also applies to disjoint finite frequency bands with known nonnegative nontrivial integrable responses. Equality of the corresponding band integrals of the actual spectra forces a zero inside each band by continuity, since the omitted Planck prefactor is positive. In the opposite direction each of the simple zeros in Section 2 permits a small band straddling it on which the integrated difference vanishes. Choose one edge sufficiently close and vary the other edge on the opposite side using continuity of the integral. The bands can be chosen disjoint. These statements do not model overlapping instrumental responses.
+\page{12 \quad Verification and sources}
+The executable parts of the proof use integer and rational arithmetic. The programs and their roles are as follows.
+\begin{itemize}
+\item \texttt{witness.py} evaluates the signed mixture in Section 2 using \texttt{eleven.json}. It rejects 37 altered inputs, including changes to each weight and repeated probes.
+\item \texttt{orders.py} generates the integer polynomials, verifies each exact quotient, certifies the Taylor tail and checks the sign blocks in Section 7 and the three rational enclosures.
+\item \texttt{finite.py} performs both cleared polynomial determinants of Section 9 and the four integer determinants of Section 10.
+\item \texttt{independent.py} isolates the real roots above one of the explicit reduced numerator and compares 110 local Wronskian signs from direct derivatives with the sign pattern. The latter checks use balls, without invoking the integer recurrence. They are spot checks only.
+\end{itemize}
+In particular the local statement for arbitrary nearby tuples comes from a compactness argument, with no explicit size for the allowable temperature ratio. The general case of ten distinct temperatures remains outside the proof.
+
+\subt{Physical sources}
+\begin{enumerate}
+\item J. Chluba and R. A. Sunyaev, \emph{Superposition of blackbodies and the dipole anisotropy: A possibility to calibrate CMB experiments}, \href{https://arxiv.org/abs/astro-ph/0404067v1}{arXiv:astro-ph/0404067v1}, especially the discussion of two nearby temperatures in Section 4.
+\item R. Khatri, R. A. Sunyaev and J. Chluba, \emph{Mixing of blackbodies: entropy production and dissipation of sound waves in the early Universe}, \href{https://arxiv.org/abs/1205.2871v2}{arXiv:1205.2871v2}, including Eq.~(4).
+\item B. Cyr et al., \emph{Peering Beyond the Veil of Last Scattering: A View of the Universe with CMB Spectral Distortions}, \href{https://arxiv.org/abs/2609.16194v1}{arXiv:2609.16194v1}, discussion of blackbody mixing in the damping of acoustic modes.
+\item N.-X. Chen, \emph{Modified M\"obius Inverse Formula and Its Applications in Physics}, \href{https://doi.org/10.1103/PhysRevLett.64.1193}{Phys. Rev. Lett. 64, 1193 (1990)}, Eqs.~(20)--(29).
+\end{enumerate}
+These sources discuss the physical mixing of thermal spectra. We pose the finite-channel uniqueness question independently. We have not located an all-temperature resolution.
+\end{document}
